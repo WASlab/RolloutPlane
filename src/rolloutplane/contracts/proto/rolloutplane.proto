@@ -1,0 +1,41 @@
+syntax = "proto3";
+
+package rolloutplane.v1;
+
+message JsonEnvelope {
+  string schema_version = 1;
+  bytes json = 2;
+}
+
+message JsonBatch {
+  string schema_version = 1;
+  repeated bytes json = 2;
+}
+
+message Identifier {
+  string value = 1;
+}
+
+message Count {
+  uint64 value = 1;
+}
+
+message HealthRequest {}
+
+message HealthResponse {
+  string status = 1;
+  string version = 2;
+}
+
+service RolloutPlane {
+  rpc RegisterBundle(JsonEnvelope) returns (JsonEnvelope);
+  rpc GetBundle(Identifier) returns (JsonEnvelope);
+  rpc PromoteBundle(JsonEnvelope) returns (JsonEnvelope);
+  rpc AcquireLease(JsonEnvelope) returns (JsonEnvelope);
+  rpc ReleaseLease(Identifier) returns (JsonEnvelope);
+  rpc AppendEvents(JsonBatch) returns (Count);
+  rpc ListEvents(JsonEnvelope) returns (JsonBatch);
+  rpc QueryMetrics(JsonEnvelope) returns (JsonBatch);
+  rpc Health(HealthRequest) returns (HealthResponse);
+}
+

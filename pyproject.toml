@@ -1,0 +1,59 @@
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+[project]
+name = "rolloutplane"
+version = "0.1.0"
+description = "The rollout control plane for agentic reinforcement learning."
+readme = "README.md"
+requires-python = ">=3.11"
+license = "Apache-2.0"
+license-files = ["LICENSE"]
+authors = [{ name = "WASLab" }]
+dependencies = [
+  "grpcio==1.82.1",
+  "protobuf==7.35.1",
+  "pydantic==2.13.4",
+  "typer==0.27.0",
+]
+
+[project.optional-dependencies]
+dev = [
+  "grpcio-tools==1.82.1",
+  "mypy>=1.18,<2",
+  "pytest>=9.0,<10",
+  "pytest-asyncio>=1.2,<2",
+  "ruff>=0.14,<1",
+  "types-grpcio>=1.0,<2",
+  "types-protobuf>=6,<7",
+]
+
+[project.scripts]
+rollout-plane = "rolloutplane.cli:app"
+rolloutplaned = "rolloutplane.server.main:main"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/rolloutplane"]
+
+[tool.pytest.ini_options]
+addopts = "-q"
+testpaths = ["tests"]
+asyncio_mode = "auto"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+extend-exclude = ["src/rolloutplane/contracts/proto"]
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP", "B", "ASYNC"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+packages = ["rolloutplane"]
+
+[[tool.mypy.overrides]]
+module = ["rolloutplane.contracts.proto.*"]
+ignore_errors = true
