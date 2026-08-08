@@ -12,4 +12,3 @@ class NotFoundError(RolloutPlaneError):
 
 class InvalidLeaseError(RolloutPlaneError):
     """A lease is absent, expired, released, or mismatched."""
-

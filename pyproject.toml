@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "rolloutplane"
-version = "0.1.0"
+version = "0.2.0"
 description = "The rollout control plane for agentic reinforcement learning."
 readme = "README.md"
 requires-python = ">=3.11"

@@ -1,0 +1,135 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: rolloutplane
+spec:
+  selector:
+    app.kubernetes.io/name: rolloutplane
+  ports:
+    - name: grpc
+      port: 50051
+      targetPort: grpc
+---
+apiVersion: apps/v1
+kind: StatefulSet
+metadata:
+  name: rolloutplane
+spec:
+  serviceName: rolloutplane
+  replicas: 1
+  selector:
+    matchLabels:
+      app.kubernetes.io/name: rolloutplane
+  template:
+    metadata:
+      labels:
+        app.kubernetes.io/name: rolloutplane
+    spec:
+      automountServiceAccountToken: false
+      terminationGracePeriodSeconds: 15
+      securityContext:
+        runAsNonRoot: true
+        runAsUser: 10001
+        runAsGroup: 10001
+        fsGroup: 10001
+        fsGroupChangePolicy: OnRootMismatch
+        seccompProfile:
+          type: RuntimeDefault
+      containers:
+        - name: rolloutplane
+          image: ghcr.io/waslab/rolloutplane:0.2.0
+          # Replace the tag with a registry digest for a production run.
+          imagePullPolicy: Always
+          args:
+            - --database
+            - /var/lib/rolloutplane/state.db
+            - --listen
+            - 0.0.0.0:50051
+            - --maximum-concurrent-rpcs
+            - "64"
+            - --maximum-message-mib
+            - "4"
+            - --maximum-batch-items
+            - "256"
+            - --maximum-batch-mib
+            - "2"
+            - --tls-certificate
+            - /etc/rolloutplane/tls/tls.crt
+            - --tls-private-key
+            - /etc/rolloutplane/tls/tls.key
+            - --tls-client-ca
+            - /etc/rolloutplane/tls/ca.crt
+          ports:
+            - name: grpc
+              containerPort: 50051
+          readinessProbe:
+            exec:
+              command:
+                ["rollout-plane", "health", "--target", "127.0.0.1:50051", "--secure", "--server-name-override", "rolloutplane", "--root-certificate", "/etc/rolloutplane/tls/ca.crt", "--client-private-key", "/etc/rolloutplane/tls/probe.key", "--client-certificate-chain", "/etc/rolloutplane/tls/probe.crt"]
+            initialDelaySeconds: 3
+            periodSeconds: 10
+            timeoutSeconds: 5
+          livenessProbe:
+            exec:
+              command:
+                ["rollout-plane", "health", "--target", "127.0.0.1:50051", "--secure", "--server-name-override", "rolloutplane", "--root-certificate", "/etc/rolloutplane/tls/ca.crt", "--client-private-key", "/etc/rolloutplane/tls/probe.key", "--client-certificate-chain", "/etc/rolloutplane/tls/probe.crt"]
+            initialDelaySeconds: 10
+            periodSeconds: 20
+            timeoutSeconds: 5
+          resources:
+            requests:
+              cpu: 250m
+              memory: 256Mi
+            limits:
+              cpu: "2"
+              memory: 2Gi
+          securityContext:
+            allowPrivilegeEscalation: false
+            capabilities:
+              drop: ["ALL"]
+            readOnlyRootFilesystem: true
+          volumeMounts:
+            - name: data
+              mountPath: /var/lib/rolloutplane
+            - name: tmp
+              mountPath: /tmp
+            - name: tls
+              mountPath: /etc/rolloutplane/tls
+              readOnly: true
+      volumes:
+        - name: tmp
+          emptyDir:
+            sizeLimit: 64Mi
+        - name: tls
+          secret:
+            secretName: rolloutplane-mtls
+            defaultMode: 0440
+  volumeClaimTemplates:
+    - metadata:
+        name: data
+      spec:
+        # This StorageClass must be supplied by the cluster operator and must
+        # be a tested block/local filesystem with POSIX locks and SQLite WAL.
+        storageClassName: rolloutplane-block
+        accessModes: ["ReadWriteOnce"]
+        resources:
+          requests:
+            storage: 20Gi
+---
+apiVersion: networking.k8s.io/v1
+kind: NetworkPolicy
+metadata:
+  name: rolloutplane-ingress
+spec:
+  podSelector:
+    matchLabels:
+      app.kubernetes.io/name: rolloutplane
+  policyTypes: [Ingress]
+  ingress:
+    - from:
+        - podSelector:
+            matchLabels:
+              rolloutplane.waslab.ai/client: "true"
+      ports:
+        - protocol: TCP
+          port: 50051

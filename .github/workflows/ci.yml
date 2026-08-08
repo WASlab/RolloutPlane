@@ -19,8 +19,32 @@ jobs:
           enable-cache: true
       - run: uv sync --extra dev --locked
       - run: uv run python scripts/generate_proto.py
+      - run: git diff --exit-code -- src/rolloutplane/contracts/proto
       - run: uv run ruff check .
-      - run: uv run mypy
+      - run: uv run mypy src tests scripts/mtls_smoke.py
       - run: uv run pytest
       - run: uv run python benchmarks/ledger_latency.py --batches 50
+      - run: uv run python benchmarks/grpc_throughput.py --batches 50
+      - run: uv build
 
+  container:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: astral-sh/setup-uv@v6
+        with:
+          python-version: "3.12"
+          enable-cache: true
+      - run: uv sync --extra dev --locked
+      - run: uv run python scripts/mtls_smoke.py
+      - run: docker build -t rolloutplane:ci .
+      - run: docker run --rm -d --name rolloutplane-ci -p 127.0.0.1:50061:50051 rolloutplane:ci --database /var/lib/rolloutplane/state.db --listen 0.0.0.0:50051 --allow-insecure-nonloopback
+      - name: Wait for healthy gRPC service
+        run: |
+          for attempt in {1..15}; do
+            uv run rollout-plane health --target 127.0.0.1:50061 && exit 0
+            sleep 1
+          done
+          exit 1
+      - if: always()
+        run: docker stop rolloutplane-ci || true

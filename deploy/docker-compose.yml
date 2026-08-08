@@ -1,0 +1,34 @@
+services:
+  rolloutplane:
+    build:
+      context: ..
+    image: rolloutplane:0.2.0
+    command:
+      - --database
+      - /var/lib/rolloutplane/state.db
+      - --listen
+      - 0.0.0.0:50051
+      - --maximum-concurrent-rpcs
+      - "64"
+      - --allow-insecure-nonloopback
+    ports:
+      - "127.0.0.1:50051:50051"
+    volumes:
+      - rolloutplane-data:/var/lib/rolloutplane
+    read_only: true
+    tmpfs:
+      - /tmp:size=64m
+    cap_drop:
+      - ALL
+    security_opt:
+      - no-new-privileges:true
+    healthcheck:
+      test: ["CMD", "rollout-plane", "health", "--target", "127.0.0.1:50051"]
+      interval: 15s
+      timeout: 5s
+      start_period: 10s
+      retries: 3
+    restart: unless-stopped
+
+volumes:
+  rolloutplane-data:

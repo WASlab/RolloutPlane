@@ -34,6 +34,26 @@ class RolloutPlaneStub:
         Args:
             channel: A grpc.Channel.
         """
+        self.RegisterRun = channel.unary_unary(
+                '/rolloutplane.v1.RolloutPlane/RegisterRun',
+                request_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
+                response_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
+                _registered_method=True)
+        self.GetRun = channel.unary_unary(
+                '/rolloutplane.v1.RolloutPlane/GetRun',
+                request_serializer=rolloutplane__pb2.Identifier.SerializeToString,
+                response_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
+                _registered_method=True)
+        self.UpdateRunStatus = channel.unary_unary(
+                '/rolloutplane.v1.RolloutPlane/UpdateRunStatus',
+                request_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
+                response_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
+                _registered_method=True)
+        self.ListRuns = channel.unary_unary(
+                '/rolloutplane.v1.RolloutPlane/ListRuns',
+                request_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
+                response_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
+                _registered_method=True)
         self.RegisterBundle = channel.unary_unary(
                 '/rolloutplane.v1.RolloutPlane/RegisterBundle',
                 request_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
@@ -49,8 +69,38 @@ class RolloutPlaneStub:
                 request_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
                 response_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
                 _registered_method=True)
+        self.RegisterCheckpoint = channel.unary_unary(
+                '/rolloutplane.v1.RolloutPlane/RegisterCheckpoint',
+                request_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
+                response_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
+                _registered_method=True)
+        self.GetCheckpoint = channel.unary_unary(
+                '/rolloutplane.v1.RolloutPlane/GetCheckpoint',
+                request_serializer=rolloutplane__pb2.Identifier.SerializeToString,
+                response_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
+                _registered_method=True)
+        self.ListCheckpoints = channel.unary_unary(
+                '/rolloutplane.v1.RolloutPlane/ListCheckpoints',
+                request_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
+                response_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
+                _registered_method=True)
         self.AcquireLease = channel.unary_unary(
                 '/rolloutplane.v1.RolloutPlane/AcquireLease',
+                request_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
+                response_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
+                _registered_method=True)
+        self.GetLease = channel.unary_unary(
+                '/rolloutplane.v1.RolloutPlane/GetLease',
+                request_serializer=rolloutplane__pb2.Identifier.SerializeToString,
+                response_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
+                _registered_method=True)
+        self.ListLeases = channel.unary_unary(
+                '/rolloutplane.v1.RolloutPlane/ListLeases',
+                request_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
+                response_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
+                _registered_method=True)
+        self.RenewLease = channel.unary_unary(
+                '/rolloutplane.v1.RolloutPlane/RenewLease',
                 request_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
                 response_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
                 _registered_method=True)
@@ -69,10 +119,65 @@ class RolloutPlaneStub:
                 request_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
                 response_deserializer=rolloutplane__pb2.JsonBatch.FromString,
                 _registered_method=True)
+        self.ListEventsPage = channel.unary_unary(
+                '/rolloutplane.v1.RolloutPlane/ListEventsPage',
+                request_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
+                response_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
+                _registered_method=True)
         self.QueryMetrics = channel.unary_unary(
                 '/rolloutplane.v1.RolloutPlane/QueryMetrics',
                 request_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
                 response_deserializer=rolloutplane__pb2.JsonBatch.FromString,
+                _registered_method=True)
+        self.QueryMetricsPage = channel.unary_unary(
+                '/rolloutplane.v1.RolloutPlane/QueryMetricsPage',
+                request_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
+                response_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
+                _registered_method=True)
+        self.RegisterSpeculatorCandidate = channel.unary_unary(
+                '/rolloutplane.v1.RolloutPlane/RegisterSpeculatorCandidate',
+                request_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
+                response_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
+                _registered_method=True)
+        self.GetSpeculatorCandidate = channel.unary_unary(
+                '/rolloutplane.v1.RolloutPlane/GetSpeculatorCandidate',
+                request_serializer=rolloutplane__pb2.Identifier.SerializeToString,
+                response_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
+                _registered_method=True)
+        self.UpdateSpeculatorCandidateStatus = channel.unary_unary(
+                '/rolloutplane.v1.RolloutPlane/UpdateSpeculatorCandidateStatus',
+                request_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
+                response_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
+                _registered_method=True)
+        self.ListSpeculatorCandidates = channel.unary_unary(
+                '/rolloutplane.v1.RolloutPlane/ListSpeculatorCandidates',
+                request_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
+                response_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
+                _registered_method=True)
+        self.RecordSpeculatorEvaluation = channel.unary_unary(
+                '/rolloutplane.v1.RolloutPlane/RecordSpeculatorEvaluation',
+                request_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
+                response_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
+                _registered_method=True)
+        self.ListSpeculatorEvaluations = channel.unary_unary(
+                '/rolloutplane.v1.RolloutPlane/ListSpeculatorEvaluations',
+                request_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
+                response_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
+                _registered_method=True)
+        self.PromoteSpeculatorCandidate = channel.unary_unary(
+                '/rolloutplane.v1.RolloutPlane/PromoteSpeculatorCandidate',
+                request_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
+                response_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
+                _registered_method=True)
+        self.ListBundlePromotions = channel.unary_unary(
+                '/rolloutplane.v1.RolloutPlane/ListBundlePromotions',
+                request_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
+                response_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
+                _registered_method=True)
+        self.GetStats = channel.unary_unary(
+                '/rolloutplane.v1.RolloutPlane/GetStats',
+                request_serializer=rolloutplane__pb2.HealthRequest.SerializeToString,
+                response_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
                 _registered_method=True)
         self.Health = channel.unary_unary(
                 '/rolloutplane.v1.RolloutPlane/Health',
@@ -83,6 +188,30 @@ class RolloutPlaneStub:
 
 class RolloutPlaneServicer:
     """Missing associated documentation comment in .proto file."""
+
+    def RegisterRun(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def GetRun(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def UpdateRunStatus(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def ListRuns(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
 
     def RegisterBundle(self, request, context):
         """Missing associated documentation comment in .proto file."""
@@ -102,7 +231,43 @@ class RolloutPlaneServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def RegisterCheckpoint(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def GetCheckpoint(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def ListCheckpoints(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def AcquireLease(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def GetLease(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def ListLeases(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def RenewLease(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -126,7 +291,73 @@ class RolloutPlaneServicer:
         context.set_details('Method not implemented!')
         raise NotImplementedError('Method not implemented!')
 
+    def ListEventsPage(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
     def QueryMetrics(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def QueryMetricsPage(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def RegisterSpeculatorCandidate(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def GetSpeculatorCandidate(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def UpdateSpeculatorCandidateStatus(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def ListSpeculatorCandidates(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def RecordSpeculatorEvaluation(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def ListSpeculatorEvaluations(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def PromoteSpeculatorCandidate(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def ListBundlePromotions(self, request, context):
+        """Missing associated documentation comment in .proto file."""
+        context.set_code(grpc.StatusCode.UNIMPLEMENTED)
+        context.set_details('Method not implemented!')
+        raise NotImplementedError('Method not implemented!')
+
+    def GetStats(self, request, context):
         """Missing associated documentation comment in .proto file."""
         context.set_code(grpc.StatusCode.UNIMPLEMENTED)
         context.set_details('Method not implemented!')
@@ -141,6 +372,26 @@ class RolloutPlaneServicer:
 
 def add_RolloutPlaneServicer_to_server(servicer, server):
     rpc_method_handlers = {
+            'RegisterRun': grpc.unary_unary_rpc_method_handler(
+                    servicer.RegisterRun,
+                    request_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
+                    response_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
+            ),
+            'GetRun': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetRun,
+                    request_deserializer=rolloutplane__pb2.Identifier.FromString,
+                    response_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
+            ),
+            'UpdateRunStatus': grpc.unary_unary_rpc_method_handler(
+                    servicer.UpdateRunStatus,
+                    request_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
+                    response_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
+            ),
+            'ListRuns': grpc.unary_unary_rpc_method_handler(
+                    servicer.ListRuns,
+                    request_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
+                    response_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
+            ),
             'RegisterBundle': grpc.unary_unary_rpc_method_handler(
                     servicer.RegisterBundle,
                     request_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
@@ -156,8 +407,38 @@ def add_RolloutPlaneServicer_to_server(servicer, server):
                     request_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
                     response_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
             ),
+            'RegisterCheckpoint': grpc.unary_unary_rpc_method_handler(
+                    servicer.RegisterCheckpoint,
+                    request_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
+                    response_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
+            ),
+            'GetCheckpoint': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetCheckpoint,
+                    request_deserializer=rolloutplane__pb2.Identifier.FromString,
+                    response_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
+            ),
+            'ListCheckpoints': grpc.unary_unary_rpc_method_handler(
+                    servicer.ListCheckpoints,
+                    request_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
+                    response_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
+            ),
             'AcquireLease': grpc.unary_unary_rpc_method_handler(
                     servicer.AcquireLease,
+                    request_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
+                    response_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
+            ),
+            'GetLease': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetLease,
+                    request_deserializer=rolloutplane__pb2.Identifier.FromString,
+                    response_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
+            ),
+            'ListLeases': grpc.unary_unary_rpc_method_handler(
+                    servicer.ListLeases,
+                    request_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
+                    response_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
+            ),
+            'RenewLease': grpc.unary_unary_rpc_method_handler(
+                    servicer.RenewLease,
                     request_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
                     response_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
             ),
@@ -176,10 +457,65 @@ def add_RolloutPlaneServicer_to_server(servicer, server):
                     request_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
                     response_serializer=rolloutplane__pb2.JsonBatch.SerializeToString,
             ),
+            'ListEventsPage': grpc.unary_unary_rpc_method_handler(
+                    servicer.ListEventsPage,
+                    request_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
+                    response_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
+            ),
             'QueryMetrics': grpc.unary_unary_rpc_method_handler(
                     servicer.QueryMetrics,
                     request_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
                     response_serializer=rolloutplane__pb2.JsonBatch.SerializeToString,
+            ),
+            'QueryMetricsPage': grpc.unary_unary_rpc_method_handler(
+                    servicer.QueryMetricsPage,
+                    request_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
+                    response_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
+            ),
+            'RegisterSpeculatorCandidate': grpc.unary_unary_rpc_method_handler(
+                    servicer.RegisterSpeculatorCandidate,
+                    request_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
+                    response_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
+            ),
+            'GetSpeculatorCandidate': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetSpeculatorCandidate,
+                    request_deserializer=rolloutplane__pb2.Identifier.FromString,
+                    response_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
+            ),
+            'UpdateSpeculatorCandidateStatus': grpc.unary_unary_rpc_method_handler(
+                    servicer.UpdateSpeculatorCandidateStatus,
+                    request_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
+                    response_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
+            ),
+            'ListSpeculatorCandidates': grpc.unary_unary_rpc_method_handler(
+                    servicer.ListSpeculatorCandidates,
+                    request_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
+                    response_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
+            ),
+            'RecordSpeculatorEvaluation': grpc.unary_unary_rpc_method_handler(
+                    servicer.RecordSpeculatorEvaluation,
+                    request_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
+                    response_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
+            ),
+            'ListSpeculatorEvaluations': grpc.unary_unary_rpc_method_handler(
+                    servicer.ListSpeculatorEvaluations,
+                    request_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
+                    response_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
+            ),
+            'PromoteSpeculatorCandidate': grpc.unary_unary_rpc_method_handler(
+                    servicer.PromoteSpeculatorCandidate,
+                    request_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
+                    response_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
+            ),
+            'ListBundlePromotions': grpc.unary_unary_rpc_method_handler(
+                    servicer.ListBundlePromotions,
+                    request_deserializer=rolloutplane__pb2.JsonEnvelope.FromString,
+                    response_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
+            ),
+            'GetStats': grpc.unary_unary_rpc_method_handler(
+                    servicer.GetStats,
+                    request_deserializer=rolloutplane__pb2.HealthRequest.FromString,
+                    response_serializer=rolloutplane__pb2.JsonEnvelope.SerializeToString,
             ),
             'Health': grpc.unary_unary_rpc_method_handler(
                     servicer.Health,
@@ -196,6 +532,114 @@ def add_RolloutPlaneServicer_to_server(servicer, server):
  # This class is part of an EXPERIMENTAL API.
 class RolloutPlane:
     """Missing associated documentation comment in .proto file."""
+
+    @staticmethod
+    def RegisterRun(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/rolloutplane.v1.RolloutPlane/RegisterRun',
+            rolloutplane__pb2.JsonEnvelope.SerializeToString,
+            rolloutplane__pb2.JsonEnvelope.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetRun(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/rolloutplane.v1.RolloutPlane/GetRun',
+            rolloutplane__pb2.Identifier.SerializeToString,
+            rolloutplane__pb2.JsonEnvelope.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def UpdateRunStatus(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/rolloutplane.v1.RolloutPlane/UpdateRunStatus',
+            rolloutplane__pb2.JsonEnvelope.SerializeToString,
+            rolloutplane__pb2.JsonEnvelope.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ListRuns(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/rolloutplane.v1.RolloutPlane/ListRuns',
+            rolloutplane__pb2.JsonEnvelope.SerializeToString,
+            rolloutplane__pb2.JsonEnvelope.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
 
     @staticmethod
     def RegisterBundle(request,
@@ -279,6 +723,87 @@ class RolloutPlane:
             _registered_method=True)
 
     @staticmethod
+    def RegisterCheckpoint(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/rolloutplane.v1.RolloutPlane/RegisterCheckpoint',
+            rolloutplane__pb2.JsonEnvelope.SerializeToString,
+            rolloutplane__pb2.JsonEnvelope.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetCheckpoint(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/rolloutplane.v1.RolloutPlane/GetCheckpoint',
+            rolloutplane__pb2.Identifier.SerializeToString,
+            rolloutplane__pb2.JsonEnvelope.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ListCheckpoints(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/rolloutplane.v1.RolloutPlane/ListCheckpoints',
+            rolloutplane__pb2.JsonEnvelope.SerializeToString,
+            rolloutplane__pb2.JsonEnvelope.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
     def AcquireLease(request,
             target,
             options=(),
@@ -293,6 +818,87 @@ class RolloutPlane:
             request,
             target,
             '/rolloutplane.v1.RolloutPlane/AcquireLease',
+            rolloutplane__pb2.JsonEnvelope.SerializeToString,
+            rolloutplane__pb2.JsonEnvelope.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetLease(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/rolloutplane.v1.RolloutPlane/GetLease',
+            rolloutplane__pb2.Identifier.SerializeToString,
+            rolloutplane__pb2.JsonEnvelope.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ListLeases(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/rolloutplane.v1.RolloutPlane/ListLeases',
+            rolloutplane__pb2.JsonEnvelope.SerializeToString,
+            rolloutplane__pb2.JsonEnvelope.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def RenewLease(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/rolloutplane.v1.RolloutPlane/RenewLease',
             rolloutplane__pb2.JsonEnvelope.SerializeToString,
             rolloutplane__pb2.JsonEnvelope.FromString,
             options,
@@ -387,6 +993,33 @@ class RolloutPlane:
             _registered_method=True)
 
     @staticmethod
+    def ListEventsPage(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/rolloutplane.v1.RolloutPlane/ListEventsPage',
+            rolloutplane__pb2.JsonEnvelope.SerializeToString,
+            rolloutplane__pb2.JsonEnvelope.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
     def QueryMetrics(request,
             target,
             options=(),
@@ -403,6 +1036,276 @@ class RolloutPlane:
             '/rolloutplane.v1.RolloutPlane/QueryMetrics',
             rolloutplane__pb2.JsonEnvelope.SerializeToString,
             rolloutplane__pb2.JsonBatch.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def QueryMetricsPage(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/rolloutplane.v1.RolloutPlane/QueryMetricsPage',
+            rolloutplane__pb2.JsonEnvelope.SerializeToString,
+            rolloutplane__pb2.JsonEnvelope.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def RegisterSpeculatorCandidate(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/rolloutplane.v1.RolloutPlane/RegisterSpeculatorCandidate',
+            rolloutplane__pb2.JsonEnvelope.SerializeToString,
+            rolloutplane__pb2.JsonEnvelope.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetSpeculatorCandidate(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/rolloutplane.v1.RolloutPlane/GetSpeculatorCandidate',
+            rolloutplane__pb2.Identifier.SerializeToString,
+            rolloutplane__pb2.JsonEnvelope.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def UpdateSpeculatorCandidateStatus(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/rolloutplane.v1.RolloutPlane/UpdateSpeculatorCandidateStatus',
+            rolloutplane__pb2.JsonEnvelope.SerializeToString,
+            rolloutplane__pb2.JsonEnvelope.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ListSpeculatorCandidates(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/rolloutplane.v1.RolloutPlane/ListSpeculatorCandidates',
+            rolloutplane__pb2.JsonEnvelope.SerializeToString,
+            rolloutplane__pb2.JsonEnvelope.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def RecordSpeculatorEvaluation(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/rolloutplane.v1.RolloutPlane/RecordSpeculatorEvaluation',
+            rolloutplane__pb2.JsonEnvelope.SerializeToString,
+            rolloutplane__pb2.JsonEnvelope.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ListSpeculatorEvaluations(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/rolloutplane.v1.RolloutPlane/ListSpeculatorEvaluations',
+            rolloutplane__pb2.JsonEnvelope.SerializeToString,
+            rolloutplane__pb2.JsonEnvelope.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def PromoteSpeculatorCandidate(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/rolloutplane.v1.RolloutPlane/PromoteSpeculatorCandidate',
+            rolloutplane__pb2.JsonEnvelope.SerializeToString,
+            rolloutplane__pb2.JsonEnvelope.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def ListBundlePromotions(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/rolloutplane.v1.RolloutPlane/ListBundlePromotions',
+            rolloutplane__pb2.JsonEnvelope.SerializeToString,
+            rolloutplane__pb2.JsonEnvelope.FromString,
+            options,
+            channel_credentials,
+            insecure,
+            call_credentials,
+            compression,
+            wait_for_ready,
+            timeout,
+            metadata,
+            _registered_method=True)
+
+    @staticmethod
+    def GetStats(request,
+            target,
+            options=(),
+            channel_credentials=None,
+            call_credentials=None,
+            insecure=False,
+            compression=None,
+            wait_for_ready=None,
+            timeout=None,
+            metadata=None):
+        return grpc.experimental.unary_unary(
+            request,
+            target,
+            '/rolloutplane.v1.RolloutPlane/GetStats',
+            rolloutplane__pb2.HealthRequest.SerializeToString,
+            rolloutplane__pb2.JsonEnvelope.FromString,
             options,
             channel_credentials,
             insecure,

@@ -1,2 +1,1 @@
 """Wire contracts for RolloutPlane."""
-

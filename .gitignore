@@ -5,6 +5,7 @@ __pycache__/
 .pytest_cache/
 .mypy_cache/
 .ruff_cache/
+.rolloutplane/
 .coverage
 htmlcov/
 dist/
@@ -13,4 +14,3 @@ build/
 *.db-shm
 *.db-wal
 *.jsonl
-

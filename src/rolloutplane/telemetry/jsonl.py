@@ -22,4 +22,3 @@ class JsonlExporter:
         with self._lock, self.path.open("a", encoding="utf-8", newline="\n") as stream:
             stream.writelines(lines)
         return len(lines)
-

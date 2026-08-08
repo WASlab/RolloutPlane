@@ -47,8 +47,6 @@ class AcceptanceWindow:
             current_acceptance=current,
             relative_drop=relative_drop,
             should_refresh=(
-                len(self._rates) >= self.minimum_blocks
-                and relative_drop >= self.threshold
+                len(self._rates) >= self.minimum_blocks and relative_drop >= self.threshold
             ),
         )
-

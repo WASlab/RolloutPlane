@@ -1,0 +1,12 @@
+.git
+.github
+.venv
+__pycache__
+.mypy_cache
+.pytest_cache
+.ruff_cache
+dist
+build
+*.db
+*.db-shm
+*.db-wal

@@ -28,14 +28,34 @@ message HealthResponse {
 }
 
 service RolloutPlane {
+  rpc RegisterRun(JsonEnvelope) returns (JsonEnvelope);
+  rpc GetRun(Identifier) returns (JsonEnvelope);
+  rpc UpdateRunStatus(JsonEnvelope) returns (JsonEnvelope);
+  rpc ListRuns(JsonEnvelope) returns (JsonEnvelope);
   rpc RegisterBundle(JsonEnvelope) returns (JsonEnvelope);
   rpc GetBundle(Identifier) returns (JsonEnvelope);
   rpc PromoteBundle(JsonEnvelope) returns (JsonEnvelope);
+  rpc RegisterCheckpoint(JsonEnvelope) returns (JsonEnvelope);
+  rpc GetCheckpoint(Identifier) returns (JsonEnvelope);
+  rpc ListCheckpoints(JsonEnvelope) returns (JsonEnvelope);
   rpc AcquireLease(JsonEnvelope) returns (JsonEnvelope);
+  rpc GetLease(Identifier) returns (JsonEnvelope);
+  rpc ListLeases(JsonEnvelope) returns (JsonEnvelope);
+  rpc RenewLease(JsonEnvelope) returns (JsonEnvelope);
   rpc ReleaseLease(Identifier) returns (JsonEnvelope);
   rpc AppendEvents(JsonBatch) returns (Count);
   rpc ListEvents(JsonEnvelope) returns (JsonBatch);
+  rpc ListEventsPage(JsonEnvelope) returns (JsonEnvelope);
   rpc QueryMetrics(JsonEnvelope) returns (JsonBatch);
+  rpc QueryMetricsPage(JsonEnvelope) returns (JsonEnvelope);
+  rpc RegisterSpeculatorCandidate(JsonEnvelope) returns (JsonEnvelope);
+  rpc GetSpeculatorCandidate(Identifier) returns (JsonEnvelope);
+  rpc UpdateSpeculatorCandidateStatus(JsonEnvelope) returns (JsonEnvelope);
+  rpc ListSpeculatorCandidates(JsonEnvelope) returns (JsonEnvelope);
+  rpc RecordSpeculatorEvaluation(JsonEnvelope) returns (JsonEnvelope);
+  rpc ListSpeculatorEvaluations(JsonEnvelope) returns (JsonEnvelope);
+  rpc PromoteSpeculatorCandidate(JsonEnvelope) returns (JsonEnvelope);
+  rpc ListBundlePromotions(JsonEnvelope) returns (JsonEnvelope);
+  rpc GetStats(HealthRequest) returns (JsonEnvelope);
   rpc Health(HealthRequest) returns (HealthResponse);
 }
-
